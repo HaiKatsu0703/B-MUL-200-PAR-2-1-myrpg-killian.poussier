@@ -8,15 +8,16 @@
 #include "window.h"
 #include "player.h"
 
-void init_mc_value(player_t *player)
+void animated_p_attack(player_t *player)
 {
-    player->clock = sfClock_create();
-    player->offset = 768;
-    player->offset = 0;
-    player->position.x = 580;
-    player->position.y = 514;
-    player->status = 0;
-    player->life = 5;
+    player->texture = sfTexture_createFromFile(player_attack, NULL);
+    sfSprite_setTexture(player->sprite, player->texture, sfTrue);
+    if (sfTime_asSeconds(sfClock_getElapsedTime(player->clock)) > 0.2) {
+        player->offset += 135;
+        if (player->offset >= 540)
+            player->offset = 0;
+        sfClock_restart(player->clock);
+    }
 }
 
 void animated_p(player_t *player)
@@ -39,6 +40,9 @@ void move_rect(player_t *player, int offset)
 
 void mc_movements(player_t *player)
 {
+    if (sfKeyboard_isKeyPressed(sfKeySpace)) {
+        animated_p_attack(player);
+    }
     if (sfKeyboard_isKeyPressed(sfKeyRight) && player->position.x + 2 <= 716){
         animated_p(player);
         player->position.x += 2;

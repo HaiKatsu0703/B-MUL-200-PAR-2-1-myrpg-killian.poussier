@@ -25,21 +25,6 @@ void init_hearth_sprt(player_t *player)
     sfSprite_setTexture(player->hearth_sprt5, player->hearth_text, sfTrue);
 }
 
-void init_hearth(player_t *player)
-{
-    init_hearth_sprt(player);
-    sfSprite_setPosition(player->hearth_sprt, player->hearth_pos);
-    player->hearth_pos.x -= 35;
-    sfSprite_setPosition(player->hearth_sprt2, player->hearth_pos);
-    player->hearth_pos.x -= 35;
-    sfSprite_setPosition(player->hearth_sprt3, player->hearth_pos);
-    player->hearth_pos.x -= 35;
-    sfSprite_setPosition(player->hearth_sprt4, player->hearth_pos);
-    player->hearth_pos.x -= 35;
-    sfSprite_setPosition(player->hearth_sprt5, player->hearth_pos);
-    player->hearth_pos.x -= 35;
-}
-
 void print_hearth2(window_t *wind, player_t *player)
 {
     if (player->life == 2) {

@@ -9,6 +9,7 @@
 #define PLAYER_H
 
 #define player_run "asset/player_all.png"
+#define player_attack "asset/attackp.png"
 
 #include <SFML/Graphics.h>
 #include <SFML/Window.h>
@@ -42,5 +43,6 @@ void init_mc_value(player_t *player);
 void animated_p(player_t *player);
 void move_rect(player_t *player, int offset);
 void init_hearth(player_t *player);
+void init_hearth_sprt(player_t *player);
 
 #endif

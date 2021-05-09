@@ -7,22 +7,6 @@
 
 #include "monster.h"
 
-void init_monster(monster_t *monster)
-{
-    monster->mtime = sfClock_create();
-    monster->texture = sfTexture_createFromFile("asset/monster.png", NULL);
-    monster->sptr = sfSprite_create();
-    sfSprite_setTexture(monster->sptr, monster->texture, sfTrue);
-    monster->rect_m.width = 45;
-    monster->rect_m.height = 47;
-    monster->rect_m.top = 0;
-    monster->rect_m.left = 0;
-    monster->direction = 1;
-    monster->offset = 45;
-    monster->pos.x = 400;
-    monster->pos.y = 300;
-}
-
 void mv_rect(monster_t *monster, int t)
 {
     monster->rect_m.top = t;
