@@ -19,10 +19,14 @@ void windows_is_open(window_t *wind, player_t *player, monster_t *m)
     while (sfRenderWindow_isOpen(wind->w)) {
         while (sfRenderWindow_pollEvent(wind->w, &event))
             event.type == sfEvtClosed ? sfRenderWindow_close(wind->w):0;
+        player->life <= 0 ? game_over(wind, player) : 0;
         sfRenderWindow_clear(wind->w, sfBlack);
-        map_condition(wind, player, m);
-        character(player, wind);
-        print_hearth(wind, player);
-        sfRenderWindow_display(wind->w);
+        if (player->life > 0) {
+            map_condition(wind, player, m);
+            character(player, wind);
+            print_hearth(wind, player);
+            sfRenderWindow_display(wind->w);
+            game_over(wind, player);
+        }
     }
 }

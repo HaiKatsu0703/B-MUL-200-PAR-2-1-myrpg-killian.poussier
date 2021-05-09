@@ -30,6 +30,8 @@ typedef struct player_s {
     sfTexture *hearth_text;
     sfVector2f hearth_pos;
     sfVector2f hearth_scale;
+    sfSprite *end;
+    sfTexture *end_text;
     int life;
     int status;
     int offset;

@@ -10,6 +10,8 @@
 
 void init_hearth_sprt(player_t *player)
 {
+    player->hearth_pos.x = 765;
+    player->hearth_pos.y = 0;
     player->hearth_text = sfTexture_createFromFile("asset/heart.png", NULL);
     player->hearth_sprt = sfSprite_create();
     player->hearth_sprt2 = sfSprite_create();

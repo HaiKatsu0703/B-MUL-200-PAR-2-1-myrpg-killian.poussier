@@ -24,11 +24,13 @@ typedef struct window_s {
 } window_t;
 
 void init_window(window_t *wind);
+sfSprite *create_sprite(char *pathname);
 void windows_is_open(window_t *wind, player_t *player, monster_t *m);
 void map_condition(window_t *wind, player_t *player, monster_t *m);
 void character(player_t *player, window_t *wind);
 void change_place(player_t *player, window_t *wind);
 void change_place2(player_t *player, window_t *wind);
 void print_hearth(window_t *wind, player_t *player);
+void game_over(window_t *wind, player_t *player);
 
 #endif /* !WINDOW_H_ */

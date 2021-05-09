@@ -1,0 +1,20 @@
+/*
+** EPITECH PROJECT, 2021
+** RPG
+** File description:
+** game_over
+*/
+
+#include "window.h"
+#include "player.h"
+
+void game_over(window_t *wind, player_t *player)
+{
+    if (player->life <= 0) {
+        player->end_text = sfTexture_createFromFile("asset/bla.png", NULL);
+        player->end = sfSprite_create();
+        sfSprite_setTexture(player->end, player->end_text, sfTrue);
+        sfRenderWindow_drawSprite(wind->w, player->end, NULL);
+        sfRenderWindow_close(wind->w);
+    }
+}

@@ -11,7 +11,8 @@ SRC =	src/main.c	\
 		src/main_character.c	\
 		src/maps.c	\
 		src/monster.c	\
-		src/player_life.c
+		src/player_life.c	\
+		src/game_over.c
 
 NAME = my_rpg
 
