@@ -22,12 +22,23 @@ typedef struct player_s {
     sfIntRect rect_p;
     sfVector2f position;
     sfVector2f scale;
+    sfSprite *hearth_sprt;
+    sfSprite *hearth_sprt2;
+    sfSprite *hearth_sprt3;
+    sfSprite *hearth_sprt4;
+    sfSprite *hearth_sprt5;
+    sfTexture *hearth_text;
+    sfVector2f hearth_pos;
+    sfVector2f hearth_scale;
+    int life;
     int status;
     int offset;
 }player_t;
 
+
 void init_mc_value(player_t *player);
 void animated_p(player_t *player);
 void move_rect(player_t *player, int offset);
+void init_hearth(player_t *player);
 
 #endif

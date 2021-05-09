@@ -7,7 +7,6 @@
 
 #include "window.h"
 
-
 sfRenderWindow *set_window(int width, int height, int pix, char *name)
 {
     sfVideoMode video;

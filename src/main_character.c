@@ -16,6 +16,9 @@ void init_mc_value(player_t *player)
     player->position.x = 580;
     player->position.y = 514;
     player->status = 0;
+    player->life = 5;
+    player->hearth_pos.x = 765;
+    player->hearth_pos.y = 0;
 }
 
 void animated_p(player_t *player)

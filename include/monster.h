@@ -1,6 +1,6 @@
 /*
 ** EPITECH PROJECT, 2021
-** header file 
+** RPG
 ** File description:
 ** header file for monster
 */

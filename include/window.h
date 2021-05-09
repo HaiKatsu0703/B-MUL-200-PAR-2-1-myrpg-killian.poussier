@@ -29,5 +29,6 @@ void map_condition(window_t *wind, player_t *player, monster_t *m);
 void character(player_t *player, window_t *wind);
 void change_place(player_t *player, window_t *wind);
 void change_place2(player_t *player, window_t *wind);
+void print_hearth(window_t *wind, player_t *player);
 
 #endif /* !WINDOW_H_ */
