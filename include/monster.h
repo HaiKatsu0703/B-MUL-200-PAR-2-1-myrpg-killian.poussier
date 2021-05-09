@@ -23,5 +23,7 @@ typedef struct monster_s {
     int offset;
 } monster_t;
 
+void init_monster(monster_t *monster);
+void monster_all(monster_t *m);
 
 #endif /* !MONSTER_H_ */

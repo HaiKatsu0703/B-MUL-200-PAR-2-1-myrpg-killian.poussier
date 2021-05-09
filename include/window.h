@@ -25,7 +25,7 @@ typedef struct window_s {
 
 void init_window(window_t *wind);
 void windows_is_open(window_t *wind, player_t *player, monster_t *m);
-void map_condition(window_t *wind, player_t *player);
+void map_condition(window_t *wind, player_t *player, monster_t *m);
 void character(player_t *player, window_t *wind);
 void change_place(player_t *player, window_t *wind);
 void change_place2(player_t *player, window_t *wind);

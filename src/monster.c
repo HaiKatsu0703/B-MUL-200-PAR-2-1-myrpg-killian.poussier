@@ -17,6 +17,7 @@ void init_monster(monster_t *monster)
     monster->rect_m.height = 47;
     monster->rect_m.top = 0;
     monster->rect_m.left = 0;
+    monster->direction = 1;
     monster->offset = 45;
     monster->pos.x = 400;
     monster->pos.y = 300;

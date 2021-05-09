@@ -9,13 +9,15 @@
 #include "player.h"
 #include "monster.h"
 
-void map_boss(window_t *wind, player_t *player)
+void map_boss(window_t *wind, player_t *player, monster_t *m)
 {
     wind->bosstext = sfTexture_createFromFile("asset/map boss room.png", NULL);
     wind->bossmap = sfSprite_create();
     sfSprite_setTexture(wind->bossmap, wind->bosstext, sfTrue);
 
     sfRenderWindow_drawSprite(wind->w, wind->bossmap, NULL);
+    sfRenderWindow_drawSprite(wind->w, m->sptr, NULL);
+    monster_all(m);
     change_place(player, wind);
 }
 
@@ -70,12 +72,12 @@ void change_place(player_t *player, window_t *wind)
     change_place_2(player, wind);
 }
 
-void map_condition(window_t *wind, player_t *player)
+void map_condition(window_t *wind, player_t *player, monster_t *m)
 {
     if (player->status == 0)
         map_city(wind, player);
     if (player->status == 1)
-        map_boss(wind, player);
+        map_boss(wind, player, m);
     if (player->status == 2)
-        map_boss(wind, player);
+        map_boss(wind, player, m);
 }
