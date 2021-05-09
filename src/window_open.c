@@ -26,7 +26,7 @@ void windows_is_open(window_t *wind, player_t *player, monster_t *m)
             character(player, wind);
             print_hearth(wind, player);
             sfRenderWindow_display(wind->w);
-            game_over(wind, player);
         }
+        game_over(wind, player);
     }
 }
