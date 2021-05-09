@@ -10,7 +10,7 @@
 
 void game_over(window_t *wind, player_t *player)
 {
-    if (player->life <= 0) {
+    if (player->life <= 0 && player->life != -42) {
         player->end_text = sfTexture_createFromFile
         ("asset/game_over.png", NULL);
         player->end = sfSprite_create();

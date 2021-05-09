@@ -23,7 +23,10 @@ typedef struct window_s {
     sfTexture *citytext;
 } window_t;
 
+int my_putstr(char const *str);
+void help(void);
 void init_window(window_t *wind);
+void pause_condition(player_t *player);
 sfSprite *create_sprite(char *pathname);
 void windows_is_open(window_t *wind, player_t *player, monster_t *m);
 void map_condition(window_t *wind, player_t *player, monster_t *m);

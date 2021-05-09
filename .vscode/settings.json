@@ -1,6 +1,7 @@
 {
     "files.associations": {
         "player.h": "c",
-        "window.h": "c"
+        "window.h": "c",
+        "time.h": "c"
     }
 }

@@ -21,6 +21,7 @@ void windows_is_open(window_t *wind, player_t *player, monster_t *m)
             event.type == sfEvtClosed ? sfRenderWindow_close(wind->w):0;
         sfRenderWindow_clear(wind->w, sfBlack);
         player->life <= 0 ? game_over(wind, player) : 0;
+        pause_condition(player);
         if (player->life > 0) {
             map_condition(wind, player, m);
             character(player, wind);

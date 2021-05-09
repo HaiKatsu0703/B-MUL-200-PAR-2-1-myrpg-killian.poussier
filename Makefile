@@ -6,6 +6,8 @@
 ##
 
 SRC =	src/main.c	\
+		src/my_strlen.c	\
+		src/my_putstr.c	\
 		src/window.c	\
 		src/window_open.c	\
 		src/main_character.c	\
@@ -13,7 +15,9 @@ SRC =	src/main.c	\
 		src/monster.c	\
 		src/player_life.c	\
 		src/game_over.c	\
-		src/initialisation.c
+		src/initialisation.c	\
+		src/pause.c	\
+		src/help.c
 
 NAME = my_rpg
 
