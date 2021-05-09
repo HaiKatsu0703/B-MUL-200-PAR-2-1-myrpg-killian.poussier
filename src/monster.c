@@ -49,7 +49,7 @@ void monster_movement(monster_t *m)
         m->direction = 1;
 }
 
-void monster(monster_t *m)
+void monster_all(monster_t *m)
 {
     monster_movement(m);
     sfSprite_setTextureRect(m->sptr, m->rect_m);

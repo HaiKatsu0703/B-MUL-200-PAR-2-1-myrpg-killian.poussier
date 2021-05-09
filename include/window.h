@@ -12,12 +12,22 @@
 #include <SFML/Window.h>
 #include <SFML/System/Vector2.h>
 #include <SFML/System/Time.h>
+#include "player.h"
+#include "monster.h"
 
 typedef struct window_s {
     sfRenderWindow *w;
     sfSprite *bossmap;
     sfSprite *citymap;
+    sfTexture *bosstext;
+    sfTexture *citytext;
 } window_t;
 
+void init_window(window_t *wind);
+void windows_is_open(window_t *wind, player_t *player, monster_t *m);
+void map_condition(window_t *wind, player_t *player);
+void character(player_t *player, window_t *wind);
+void change_place(player_t *player, window_t *wind);
+void change_place2(player_t *player, window_t *wind);
 
 #endif /* !WINDOW_H_ */

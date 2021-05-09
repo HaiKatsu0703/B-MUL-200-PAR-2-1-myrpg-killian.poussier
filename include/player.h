@@ -22,11 +22,11 @@ typedef struct player_s {
     sfIntRect rect_p;
     sfVector2f position;
     sfVector2f scale;
+    int status;
     int offset;
 }player_t;
 
-void default_value_mc(player_t *player);
-void character(player_t *player);
+void init_mc_value(player_t *player);
 void animated_p(player_t *player);
 void move_rect(player_t *player, int offset);
 

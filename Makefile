@@ -5,7 +5,12 @@
 ## Makefile
 ##
 
-SRC =	src/main.c
+SRC =	src/main.c	\
+		src/window.c	\
+		src/window_open.c	\
+		src/main_character.c	\
+		src/maps.c	\
+		src/monster.c
 
 NAME = my_rpg
 

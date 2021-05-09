@@ -1,0 +1,25 @@
+/*
+** EPITECH PROJECT, 2021
+** rpg
+** File description:
+** window_open
+*/
+
+#include "window.h"
+#include "player.h"
+#include "monster.h"
+
+void windows_is_open(window_t *wind, player_t *player, monster_t *m)
+{
+    sfEvent event;
+
+    init_mc_value(player);
+    while (sfRenderWindow_isOpen(wind->w)) {
+        while (sfRenderWindow_pollEvent(wind->w, &event))
+            event.type == sfEvtClosed ? sfRenderWindow_close(wind->w):0;
+        sfRenderWindow_clear(wind->w, sfBlack);
+        map_condition(wind, player);
+        character(player, wind);
+        sfRenderWindow_display(wind->w);
+    }
+}

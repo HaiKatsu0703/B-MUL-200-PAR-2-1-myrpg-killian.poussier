@@ -18,6 +18,8 @@ typedef struct monster_s {
     sfSprite *sptr;
     sfTexture *texture;
     sfIntRect rect_m;
+    sfVector2f pos;
+    int direction;
     int offset;
 } monster_t;
 

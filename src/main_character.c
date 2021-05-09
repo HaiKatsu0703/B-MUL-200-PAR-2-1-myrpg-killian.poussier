@@ -5,14 +5,17 @@
 ** main character
 */
 
+#include "window.h"
 #include "player.h"
 
-void default_value_mc(player_t *player)
+void init_mc_value(player_t *player)
 {
     player->clock = sfClock_create();
+    player->offset = 768;
     player->offset = 0;
-    player->position.x = 640;
-    player->position.y = 360;
+    player->position.x = 580;
+    player->position.y = 514;
+    player->status = 0;
 }
 
 void animated_p(player_t *player)
@@ -35,28 +38,28 @@ void move_rect(player_t *player, int offset)
 
 void mc_movements(player_t *player)
 {
-    if (sfKeyboard_isKeyPressed(sfKeyRight) && player->position.x + 10 <= 1685){
+    if (sfKeyboard_isKeyPressed(sfKeyRight) && player->position.x + 2 <= 716){
         animated_p(player);
-        player->position.x += 10;
+        player->position.x += 2;
     }
-    if (sfKeyboard_isKeyPressed(sfKeyLeft) && player->position.x - 10 >= -100){
+    if (sfKeyboard_isKeyPressed(sfKeyLeft) && player->position.x - 2 >= -54){
         animated_p(player);
-        player->position.x -= 10;
+        player->position.x -= 2;
     }
-    if (sfKeyboard_isKeyPressed(sfKeyUp) && player->position.y - 10 >= -100){
+    if (sfKeyboard_isKeyPressed(sfKeyUp) && player->position.y - 2 >= -50){
         animated_p(player);
-        player->position.y -= 10;
+        player->position.y -= 2;
     }
-    if (sfKeyboard_isKeyPressed(sfKeyDown) && player->position.y + 10 <= 845){
+    if (sfKeyboard_isKeyPressed(sfKeyDown) && player->position.y + 2 <= 514){
         animated_p(player);
-        player->position.y += 10;
+        player->position.y += 2;
     }
 }
 
-void character(player_t *player)
+void character(player_t *player, window_t *wind)
 {
-    player->scale.x = 2;
-    player->scale.y = 2;
+    player->scale.x = 1;
+    player->scale.y = 1;
     player->texture = sfTexture_createFromFile(player_run, NULL);
     player->sprite = sfSprite_create();
     sfSprite_setTexture(player->sprite, player->texture, sfTrue);
@@ -65,5 +68,6 @@ void character(player_t *player)
     sfSprite_setTextureRect(player->sprite, player->rect_p);
     sfSprite_setScale(player->sprite, player->scale);
     sfSprite_setPosition(player->sprite, player->position);
-    sfRenderWindow_drawSprite(/*window*/, player->sprite, NULL);
+    sfRenderWindow_drawSprite(wind->w, player->sprite, NULL);
+    sfSprite_destroy(player->sprite);
 }

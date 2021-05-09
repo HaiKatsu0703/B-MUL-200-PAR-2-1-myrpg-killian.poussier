@@ -7,6 +7,7 @@
 
 #include "window.h"
 
+
 sfRenderWindow *set_window(int width, int height, int pix, char *name)
 {
     sfVideoMode video;
@@ -30,6 +31,4 @@ sfSprite *create_sprite(char *pathname)
 void init_window(window_t *wind)
 {
     wind->w = set_window(800, 600, 32, "MyRPG");
-    wind->bossmap = create_sprite("asset/map boss room.png");
-    wind->citymap = create_sprite("asset/map city.png");
 }
