@@ -9,7 +9,7 @@
 #define PLAYER_H
 
 #define player_run "asset/player_all.png"
-#define player_attack "asset/attackp.png"
+#define player_attack "asset/Attackp.png"
 
 #include <SFML/Graphics.h>
 #include <SFML/Window.h>
