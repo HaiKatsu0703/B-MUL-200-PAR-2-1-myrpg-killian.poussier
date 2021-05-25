@@ -20,6 +20,7 @@ typedef struct monster_s {
     sfIntRect rect_m;
     sfVector2f pos;
     int direction;
+    int life;
     int offset;
 } monster_t;
 

@@ -14,10 +14,15 @@ void map_boss(window_t *wind, player_t *player, monster_t *m)
     wind->bosstext = sfTexture_createFromFile("asset/map boss room.png", NULL);
     wind->bossmap = sfSprite_create();
     sfSprite_setTexture(wind->bossmap, wind->bosstext, sfTrue);
-
     sfRenderWindow_drawSprite(wind->w, wind->bossmap, NULL);
     sfRenderWindow_drawSprite(wind->w, m->sptr, NULL);
-    monster_all(m);
+    if (player->position.y < m->pos.y + 20 && player
+    ->position.y > m->pos.y - 60)
+        if (player->position.x < m->pos.x - 47 && player->position.x
+         > m->pos.x - 50)
+            player->life -= 1;
+    if (m->life > 0)
+        monster_all(m);
     change_place(player, wind);
 }
 

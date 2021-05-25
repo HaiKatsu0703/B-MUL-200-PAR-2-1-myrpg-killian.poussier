@@ -26,6 +26,7 @@ void init_monster(monster_t *monster)
     monster->texture = sfTexture_createFromFile("asset/monster.png", NULL);
     monster->sptr = sfSprite_create();
     sfSprite_setTexture(monster->sptr, monster->texture, sfTrue);
+    monster->life = 3;
     monster->rect_m.width = 45;
     monster->rect_m.height = 47;
     monster->rect_m.top = 0;
