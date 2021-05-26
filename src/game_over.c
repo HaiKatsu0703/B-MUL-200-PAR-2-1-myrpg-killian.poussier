@@ -16,5 +16,7 @@ void game_over(window_t *wind, player_t *player)
         player->end = sfSprite_create();
         sfSprite_setTexture(player->end, player->end_text, sfTrue);
         sfRenderWindow_drawSprite(wind->w, player->end, NULL);
+        if (sfKeyboard_isKeyPressed(sfKeySpace))
+            sfRenderWindow_close(wind->w);
     }
 }
