@@ -8,6 +8,7 @@
 SRC =	src/main.c	\
 		src/my_strlen.c	\
 		src/my_putstr.c	\
+		src/menu.c	\
 		src/window.c	\
 		src/window_open.c	\
 		src/main_character.c	\

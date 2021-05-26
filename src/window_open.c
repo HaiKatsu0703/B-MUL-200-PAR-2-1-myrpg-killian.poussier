@@ -15,6 +15,7 @@ void windows_is_open(window_t *wind, player_t *player, monster_t *m)
 
     init_mc_value(player);
     init_hearth(player);
+    create_menu(wind);
     init_monster(m);
     while (sfRenderWindow_isOpen(wind->w)) {
         while (sfRenderWindow_pollEvent(wind->w, &event))
@@ -26,8 +27,8 @@ void windows_is_open(window_t *wind, player_t *player, monster_t *m)
             map_condition(wind, player, m);
             character(player, wind);
             print_hearth(wind, player);
-            sfRenderWindow_display(wind->w);
         }
         game_over(wind, player);
+        sfRenderWindow_display(wind->w);
     }
 }
